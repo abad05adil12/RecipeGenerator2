@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li>Home</li>
+            <li>About</li>
+        </ul>
+    </nav>
+
+    <header>Recipe Generator</header>
+
+    <div class="second-main">
+        <div class="third-main">
+
+            {% if prediction %}
+            <h2>Predicted Recipe Category:</h2>
+            <p>{{ prediction }}</p>
+            {% endif %}
+
+            {% if steps %}
+            <h2>Recipe Steps:</h2>
+            <pre style="white-space: pre-wrap;">{{ steps }}</pre>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <div class="main-form">
+        <form method="POST">
+
+            <input type="text" name="recipe" placeholder="Enter ingredients or recipe text..." required>
+
+            <button type="submit">
+                Generate
+            </button>
+
+        </form>
+    </div>
+
+</body>
+
+</html>
